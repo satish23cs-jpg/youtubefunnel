@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YouTubeFunnel — Done-For-You YouTube for CEOs & Founders</title>
+  <meta name="description" content="We turn B2B founders and executives into YouTube thought leaders. End-to-end video production, podcasts, and content strategy. USA clients."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--black:#0a0a0a;--white:#fff;--red:#ff0000;--red-dark:#cc0000;--g100:#f5f5f5;--g200:#e8e8e8;--g400:#999;--g600:#555;--g800:#222;--sans:'Inter',sans-serif;--serif:'DM Serif Display',serif}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);background:var(--white);color:var(--black);line-height:1.6;-webkit-font-smoothing:antialiased}
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .logo-icon{width:32px;height:32px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center}
+    .logo-icon svg{width:16px;height:16px;fill:white}
+    .logo-text{font-size:1.1rem;font-weight:700;color:var(--white);letter-spacing:-.02em}
+    .logo-text span{color:var(--red)}
+    nav ul{list-style:none;display:flex;gap:32px;align-items:center}
+    nav ul a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s}
+    nav ul a:hover{color:var(--white)}
+    .nav-cta{background:var(--red)!important;color:white!important;padding:9px 20px;border-radius:6px;font-weight:600!important}
+    /* HERO */
+    .hero{background:var(--black);padding:160px 5% 100px;min-height:100vh;display:flex;align-items:center}
+    .hero-inner{max-width:860px;margin:0 auto}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.25);color:#ff6666;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:32px}
+    .hero-badge::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    .hero h1{font-family:var(--serif);font-size:clamp(2.4rem,5.5vw,4rem);color:var(--white);line-height:1.12;letter-spacing:-.01em;margin-bottom:24px}
+    .hero h1 em{font-style:italic;color:var(--red)}
+    .hero-sub{font-size:1.15rem;color:rgba(255,255,255,.6);max-width:600px;line-height:1.7;margin-bottom:44px}
+    .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+    .btn-primary{background:var(--red);color:white;padding:15px 32px;border-radius:8px;font-weight:700;font-size:1rem;text-decoration:none;transition:background .2s,transform .15s;display:inline-block}
+    .btn-primary:hover{background:var(--red-dark);transform:translateY(-1px)}
+    .btn-ghost{color:rgba(255,255,255,.7);font-size:.9rem;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:8px}
+    .hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:48px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+    .stat-num{font-size:2rem;font-weight:800;color:var(--white);letter-spacing:-.03em;display:block}
+    .stat-label{font-size:.82rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+    /* SECTIONS */
+    section{padding:96px 5%}
+    .section-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+    .section-title{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.18;letter-spacing:-.01em;margin-bottom:20px}
+    .section-sub{font-size:1.05rem;color:var(--g600);max-width:560px;line-height:1.7}
+    .section-header{margin-bottom:56px}
+    .center{text-align:center}
+    .center .section-sub{margin:0 auto}
+    /* PROBLEM */
+    .problem{background:var(--g100)}
+    .problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:960px;margin:0 auto}
+    .problem-card{background:var(--white);border:1px solid var(--g200);border-radius:12px;padding:28px}
+    .problem-icon{font-size:1.6rem;margin-bottom:14px}
+    .problem-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+    .problem-card p{font-size:.875rem;color:var(--g600);line-height:1.65}
+    /* HOW */
+    .how{background:var(--black)}
+    .how .section-title{color:var(--white)}
+    .how .section-sub{color:rgba(255,255,255,.5)}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:rgba(255,255,255,.06);border-radius:16px;overflow:hidden;max-width:960px;margin:0 auto}
+    .step{background:var(--black);padding:36px 28px}
+    .step-num{font-size:.72rem;font-weight:700;color:var(--red);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+    .step h3{font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:10px}
+    .step p{font-size:.875rem;color:rgba(255,255,255,.45);line-height:1.65}
+    /* PACKAGES */
+    .packages{background:var(--white)}
+    .pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;max-width:960px;margin:0 auto}
+    .pkg-card{border:1.5px solid var(--g200);border-radius:16px;padding:36px 32px;position:relative;transition:border-color .2s,box-shadow .2s}
+    .pkg-card:hover{border-color:var(--red);box-shadow:0 8px 40px rgba(255,0,0,.08)}
+    .pkg-card.featured{border-color:var(--red);background:var(--black)}
+    .pkg-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--red);color:white;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 14px;border-radius:100px;white-space:nowrap}
+    .pkg-name{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:10px}
+    .pkg-price{font-family:var(--serif);font-size:2.6rem;letter-spacing:-.02em;line-height:1;margin-bottom:4px;color:var(--black)}
+    .pkg-card.featured .pkg-price{color:var(--white)}
+    .pkg-period{font-size:.82rem;color:var(--g400);margin-bottom:24px}
+    .pkg-card.featured .pkg-period{color:rgba(255,255,255,.4)}
+    .pkg-desc{font-size:.875rem;color:var(--g600);margin-bottom:24px;line-height:1.6}
+    .pkg-card.featured .pkg-desc{color:rgba(255,255,255,.55)}
+    .pkg-features{list-style:none;margin-bottom:32px}
+    .pkg-features li{display:flex;align-items:flex-start;gap:10px;font-size:.875rem;color:var(--g800);padding:7px 0;border-bottom:1px solid var(--g100)}
+    .pkg-card.featured .pkg-features li{color:rgba(255,255,255,.75);border-bottom-color:rgba(255,255,255,.07)}
+    .pkg-features li::before{content:'✓';color:var(--red);font-weight:700;font-size:.8rem;margin-top:1px;flex-shrink:0}
+    .pkg-cta{display:block;text-align:center;padding:13px;border-radius:8px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s}
+    .pkg-cta-outline{border:1.5px solid var(--g200);color:var(--black)}
+    .pkg-cta-outline:hover{border-color:var(--red);color:var(--red)}
+    .pkg-cta-solid{background:var(--red);color:white}
+    .pkg-cta-solid:hover{background:var(--red-dark)}
+    /* WHO */
+    .who{background:var(--g100)}
+    .who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:960px;margin:0 auto}
+    .who-card{background:var(--white);border:1px solid var(--g200);border-radius:12px;padding:24px 20px;display:flex;align-items:flex-start;gap:14px}
+    .who-icon{width:40px;height:40px;border-radius:10px;background:rgba(255,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .who-card h4{font-size:.92rem;font-weight:700;margin-bottom:4px}
+    .who-card p{font-size:.82rem;color:var(--g600);line-height:1.5}
+    /* WHY */
+    .why{background:var(--white)}
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1000px;margin:0 auto}
+    .why-points{display:flex;flex-direction:column;gap:28px}
+    .why-point{display:flex;gap:16px;align-items:flex-start}
+    .why-point-num{width:32px;height:32px;background:var(--red);color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0}
+    .why-point h4{font-size:.95rem;font-weight:700;margin-bottom:4px}
+    .why-point p{font-size:.875rem;color:var(--g600);line-height:1.6}
+    .why-visual{background:var(--black);border-radius:20px;padding:40px 32px;display:flex;flex-direction:column;gap:20px}
+    .metric-row{display:flex;flex-direction:column;gap:6px}
+    .metric-label{display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.5);font-weight:500}
+    .metric-label span:last-child{color:rgba(255,255,255,.8);font-weight:700}
+    .metric-bar{height:6px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
+    .metric-fill{height:100%;background:var(--red);border-radius:100px}
+    .why-visual-title{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);font-weight:600;margin-bottom:4px}
+    /* PROCESS */
+    .process{background:var(--g100)}
+    .process-list{max-width:700px;margin:0 auto;display:flex;flex-direction:column}
+    .process-item{display:flex;gap:24px;padding-bottom:40px}
+    .process-item:last-child{padding-bottom:0}
+    .process-left{display:flex;flex-direction:column;align-items:center}
+    .process-dot{width:36px;height:36px;border-radius:50%;background:var(--black);color:white;font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .process-line{width:2px;flex:1;background:var(--g200);margin-top:8px}
+    .process-item:last-child .process-line{display:none}
+    .process-content{padding-top:6px}
+    .process-content h4{font-size:1rem;font-weight:700;margin-bottom:6px}
+    .process-content p{font-size:.875rem;color:var(--g600);line-height:1.65}
+    /* CTA */
+    .cta-section{background:var(--black);text-align:center;padding:120px 5%}
+    .cta-section .section-title{color:var(--white)}
+    .cta-section>p{color:rgba(255,255,255,.5);font-size:1.05rem;max-width:520px;margin:0 auto 40px;line-height:1.7}
+    .cta-note{margin-top:20px;font-size:.82rem;color:rgba(255,255,255,.3)}
+    /* FOOTER */
+    footer{background:var(--black);border-top:1px solid rgba(255,255,255,.07);padding:36px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .footer-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+    .footer-logo span{font-size:.95rem;font-weight:700;color:white}
+    .footer-logo span em{color:var(--red);font-style:normal}
+    .footer-links{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
+    .footer-links a{color:rgba(255,255,255,.35);text-decoration:none;font-size:.82rem;transition:color .2s}
+    .footer-links a:hover{color:rgba(255,255,255,.7)}
+    .footer-copy{font-size:.8rem;color:rgba(255,255,255,.2)}
+    @media(max-width:768px){nav ul{display:none}.hero{padding:120px 5% 72px}.hero-stats{gap:28px}.why-grid{grid-template-columns:1fr;gap:40px}footer{flex-direction:column;text-align:center}.footer-links{justify-content:center}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M10 15.5l6-3.5-6-3.5v7zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg></div>
+    <span class="logo-text">YouTube<span>Funnel</span></span>
+  </a>
+  <ul>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#who">Who it's for</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get free audit →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Done-for-you YouTube · USA Executives</div>
+    <h1>Your YouTube channel<br/>is your <em>best salesperson.</em><br/>We build it for you.</h1>
+    <p class="hero-sub">We turn B2B founders, CEOs and CMOs into recognized YouTube thought leaders — handling everything from strategy and scripting to editing, SEO, and podcast production. You focus on the business. We handle the rest.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get your free content audit →</a>
+      <a href="#packages" class="btn-ghost">↓ See packages</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">10–15</span><span class="stat-label">Videos per month</span></div>
+      <div><span class="stat-num">$1,500</span><span class="stat-label">Starting price</span></div>
+      <div><span class="stat-num">100%</span><span class="stat-label">Done-for-you</span></div>
+      <div><span class="stat-num">B2B</span><span class="stat-label">Executives only</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="section-header center">
+    <p class="section-label">The problem</p>
+    <h2 class="section-title">You know YouTube works.<br/>You just don't have time for it.</h2>
+    <p class="section-sub">Every week without a YouTube presence is a week your competitors are building trust you can't buy back.</p>
+  </div>
+  <div class="problem-grid">
+    <div class="problem-card"><div class="problem-icon">⏳</div><h3>No time to create</h3><p>You're running a company. Scripting, filming, editing, uploading, optimizing — that's a second full-time job you don't have bandwidth for.</p></div>
+    <div class="problem-card"><div class="problem-icon">🎯</div><h3>Inconsistent output</h3><p>You post two videos, then go dark for 3 months. The algorithm punishes inconsistency. So does your audience.</p></div>
+    <div class="problem-card"><div class="problem-icon">📉</div><h3>Zero discoverability</h3><p>Poorly tagged, bad thumbnails, no SEO strategy — good content with poor infrastructure might as well not exist.</p></div>
+    <div class="problem-card"><div class="problem-icon">💸</div><h3>Missed revenue</h3><p>YouTube is a 24/7 sales funnel. Every month without it is leads going to competitors who figured this out first.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-header center">
+    <p class="section-label">The solution</p>
+    <h2 class="section-title">One call. We handle the rest.</h2>
+    <p class="section-sub">You give us your expertise. We turn it into a publishing machine that runs without you.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">Step 01</div><h3>Strategy call</h3><p>We map your audience, goals, and content pillars. One 60-minute call builds your 90-day plan.</p></div>
+    <div class="step"><div class="step-num">Step 02</div><h3>Content research</h3><p>We identify exact topics, keywords, and formats your audience is searching for right now.</p></div>
+    <div class="step"><div class="step-num">Step 03</div><h3>Production</h3><p>Scripting, editing, thumbnails, captions. Face-to-camera or fully faceless — your choice.</p></div>
+    <div class="step"><div class="step-num">Step 04</div><h3>Publish & optimize</h3><p>We handle upload, SEO, tags, descriptions, and scheduling. You review and approve.</p></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="section-header center">
+    <p class="section-label">Packages</p>
+    <h2 class="section-title">Simple, flat-rate pricing.<br/>No surprises.</h2>
+    <p class="section-sub">Every package is end-to-end. You never touch the production timeline.</p>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg-card">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-price">$1,500</div>
+      <div class="pkg-period">per month</div>
+      <p class="pkg-desc">Perfect for founders ready to plant the flag and build a consistent YouTube presence.</p>
+      <ul class="pkg-features">
+        <li>10–15 refined videos/month</li>
+        <li>Content & keyword research</li>
+        <li>Full video editing</li>
+        <li>Thumbnails + SEO tags</li>
+        <li>Upload & scheduling</li>
+        <li>Face or faceless format</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-outline">Get started →</a>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Most popular</div>
+      <div class="pkg-name">Growth</div>
+      <div class="pkg-price">$3,500</div>
+      <div class="pkg-period">per month</div>
+      <p class="pkg-desc">For executives ready to dominate their niche with video and audio across multiple channels.</p>
+      <ul class="pkg-features">
+        <li>15–25 videos/month</li>
+        <li>Everything in Starter</li>
+        <li>Podcast production (audio + video)</li>
+        <li>YouTube Shorts repurposing</li>
+        <li>Monthly strategy review</li>
+        <li>Analytics reporting</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-solid">Get started →</a>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-name">Authority</div>
+      <div class="pkg-price">$6,500</div>
+      <div class="pkg-period">per month</div>
+      <p class="pkg-desc">Full-funnel thought leadership — YouTube, podcast, and LinkedIn working as one system.</p>
+      <ul class="pkg-features">
+        <li>25+ videos/month</li>
+        <li>Everything in Growth</li>
+        <li>LinkedIn content ghostwriting</li>
+        <li>Full funnel content strategy</li>
+        <li>Priority production & edits</li>
+        <li>Dedicated account manager</li>
+      </ul>
+      <a href="#contact" class="pkg-cta pkg-cta-outline">Get started →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who" id="who">
+  <div class="section-header center">
+    <p class="section-label">Who it's for</p>
+    <h2 class="section-title">Built for business leaders,<br/>not influencers.</h2>
+    <p class="section-sub">We work exclusively with executives and founders at B2B companies in the USA.</p>
+  </div>
+  <div class="who-grid">
+    <div class="who-card"><div class="who-icon">🚀</div><div><h4>SaaS Founders</h4><p>Turn insights into a top-of-funnel that brings warm leads before any sales call.</p></div></div>
+    <div class="who-card"><div class="who-icon">📊</div><div><h4>B2B CEOs</h4><p>Build investor-grade credibility and a recognizable personal brand, hands-free.</p></div></div>
+    <div class="who-card"><div class="who-icon">📣</div><div><h4>CMOs & VP Marketing</h4><p>Add YouTube to your demand-gen stack without hiring an in-house video team.</p></div></div>
+    <div class="who-card"><div class="who-icon">🏢</div><div><h4>Consultants & Coaches</h4><p>Replace cold outreach with inbound authority. Let YouTube sell your expertise 24/7.</p></div></div>
+    <div class="who-card"><div class="who-icon">🏦</div><div><h4>Fintech & Legal Execs</h4><p>Build trust in high-stakes industries where thought leadership directly drives deal flow.</p></div></div>
+    <div class="who-card"><div class="who-icon">🏡</div><div><h4>Real Estate Leaders</h4><p>Video is the #1 trust signal in real estate. Build the channel that closes deals before the handshake.</p></div></div>
+  </div>
+</section>
+
+<!-- WHY YOUTUBE -->
+<section class="why">
+  <div class="why-grid">
+    <div>
+      <p class="section-label">Why YouTube</p>
+      <h2 class="section-title">The highest-ROI content channel for B2B.</h2>
+      <div class="why-points">
+        <div class="why-point"><div class="why-point-num">1</div><div><h4>It compounds over time</h4><p>Unlike ads, YouTube videos keep driving views and leads months — even years — after publishing.</p></div></div>
+        <div class="why-point"><div class="why-point-num">2</div><div><h4>Second-largest search engine</h4><p>Your buyers search YouTube before they ever talk to a salesperson. Are you there?</p></div></div>
+        <div class="why-point"><div class="why-point-num">3</div><div><h4>Deepest trust medium</h4><p>A subscriber already knows and likes you before your first sales call. Nothing else does that.</p></div></div>
+        <div class="why-point"><div class="why-point-num">4</div><div><h4>Repurposes everywhere</h4><p>One video becomes 10 pieces of content — clips, podcasts, LinkedIn posts, newsletters.</p></div></div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-visual-title">Content ROI by channel (B2B)</div>
+      <div class="metric-row"><div class="metric-label"><span>YouTube</span><span>Very High</span></div><div class="metric-bar"><div class="metric-fill" style="width:92%"></div></div></div>
+      <div class="metric-row"><div class="metric-label"><span>Podcast</span><span>High</span></div><div class="metric-bar"><div class="metric-fill" style="width:78%"></div></div></div>
+      <div class="metric-row"><div class="metric-label"><span>LinkedIn</span><span>High</span></div><div class="metric-bar"><div class="metric-fill" style="width:72%"></div></div></div>
+      <div class="metric-row"><div class="metric-label"><span>Blog / SEO</span><span>Medium</span></div><div class="metric-bar"><div class="metric-fill" style="width:55%"></div></div></div>
+      <div class="metric-row"><div class="metric-label"><span>Paid Ads</span><span>Low — stops when you stop</span></div><div class="metric-bar"><div class="metric-fill" style="width:28%"></div></div></div>
+      <div class="metric-row"><div class="metric-label"><span>Cold Email</span><span>Very Low</span></div><div class="metric-bar"><div class="metric-fill" style="width:18%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-header">
+    <p class="section-label">Our process</p>
+    <h2 class="section-title">From zero to publishing<br/>in under 2 weeks.</h2>
+  </div>
+  <div class="process-list">
+    <div class="process-item"><div class="process-left"><div class="process-dot">01</div><div class="process-line"></div></div><div class="process-content"><h4>Free content audit (Day 1)</h4><p>We review your existing presence, identify 3 immediate opportunities, and send a personalized audit with no strings attached.</p></div></div>
+    <div class="process-item"><div class="process-left"><div class="process-dot">02</div><div class="process-line"></div></div><div class="process-content"><h4>Strategy call & onboarding (Day 2–3)</h4><p>We map your niche, audience, competitors, and content pillars. You receive a 90-day YouTube roadmap before production starts.</p></div></div>
+    <div class="process-item"><div class="process-left"><div class="process-dot">03</div><div class="process-line"></div></div><div class="process-content"><h4>First batch production (Day 4–10)</h4><p>Scripting, recording guidance (or full faceless production), editing, thumbnails, SEO tags, and descriptions — all delivered for your review.</p></div></div>
+    <div class="process-item"><div class="process-left"><div class="process-dot">04</div><div class="process-line"></div></div><div class="process-content"><h4>First videos live (Day 11–14)</h4><p>Your channel is live and publishing. From here we operate on a monthly cadence — consistent, optimized, and compounding.</p></div></div>
+    <div class="process-item"><div class="process-left"><div class="process-dot">05</div><div class="process-line"></div></div><div class="process-content"><h4>Monthly review & optimization</h4><p>We analyze performance, double down on winning formats, and keep strategy sharp. You get a clean report with insights that actually matter.</p></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <p class="section-label" style="color:var(--red)">Limited slots available</p>
+  <h2 class="section-title">Ready to become the most<br/>recognized voice in your space?</h2>
+  <p>We only take on clients we know we can deliver results for. Start with a free audit — we'll show you exactly what's possible for your channel in 90 days.</p>
+  <a href="mailto:hello@youtubefunnel.com" class="btn-primary" style="font-size:1.05rem;padding:17px 40px">Get your free audit →</a>
+  <p class="cta-note">No sales pressure. No long contracts. Just a straight answer on whether this is right for you.</p>
+</section>
+
+<footer>
+  <a href="#" class="footer-logo">
+    <div class="logo-icon" style="width:26px;height:26px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:white"><path d="M10 15.5l6-3.5-6-3.5v7zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg></div>
+    <span>YouTube<em>Funnel</em></span>
+  </a>
+  <ul class="footer-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#who">Who it's for</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 YouTubeFunnel. All rights reserved.</span>
+</footer>
+
+</body>
+</html>
